@@ -1,8 +1,10 @@
 # Enterprise Workflow Automation Hub
 
-A business-oriented automation portfolio showing how recurring project/operations coordination can be converted into traceable, auditable workflows using **n8n, Jira, Microsoft 365 / SharePoint, Teams/Slack-style notifications and Power Automate design patterns**.
+I designed this workflow automation hub to reduce duplicate coordination work and make incidents, risks, actions and blockers easier to own and follow through to closure. It connects intake, validation, Jira ticket creation, tracker synchronisation, notification routing and escalation through n8n and Microsoft 365 design patterns.
 
-> **Portfolio case study.** The integrations use synthetic data and placeholder endpoints. No employer credentials, production URLs or confidential data are included.
+**Ownership:** Sreejith Sivakumar | Workflow design, integration contracts, exception handling, operational controls and implementation guidance.
+
+> The workflow examples use synthetic data and placeholder endpoints. Configure and validate the integrations in your own environment before connecting live systems.
 
 ## Business problem
 
@@ -32,13 +34,13 @@ flowchart LR
 
 ## Repository contents
 
-- `n8n/raid-opl-intake.workflow.json` — importable n8n example workflow using Webhook, Code, IF and HTTP Request nodes.
-- `power-automate/raid-opl-blueprint.json` — platform-neutral Power Automate solution blueprint showing triggers/actions/conditions.
-- `schemas/incident-payload.schema.json` — contract for incoming incident/blocker data.
-- `samples/incident-example.json` — synthetic example payload.
-- `docs/architecture.md` — component design, ownership and control points.
-- `docs/error-handling.md` — retries, idempotency, dead-letter handling and operational controls.
-- `docs/security-and-governance.md` — credential, logging and least-privilege guidance.
+- `n8n/raid-opl-intake.workflow.json`: importable n8n example workflow using Webhook, Code, IF and HTTP Request nodes.
+- `power-automate/raid-opl-blueprint.json`: platform-neutral Power Automate solution blueprint showing triggers/actions/conditions.
+- `schemas/incident-payload.schema.json`: contract for incoming incident/blocker data.
+- `samples/incident-example.json`: synthetic example payload.
+- `docs/architecture.md`: component design, ownership and control points.
+- `docs/error-handling.md`: retries, idempotency, dead-letter handling and operational controls.
+- `docs/security-and-governance.md`: credential, logging and least-privilege guidance.
 
 ## Example payload
 
@@ -55,7 +57,7 @@ flowchart LR
 }
 ```
 
-## Automation design principles demonstrated
+## Workflow controls
 
 - Single source of capture with downstream synchronization
 - Schema validation before ticket creation
@@ -66,7 +68,7 @@ flowchart LR
 - Dead-letter path for manual intervention
 - Explicit ownership and SLA logic
 
-## Business impact hypothesis
+## Measuring business value
 
 For a team processing 80 coordination items per week, replacing four manual handoffs with a single automated workflow can materially reduce duplicate entry and response latency. Any actual savings should be measured in a live environment using baseline handling time, failure rate and reopening rate.
 
